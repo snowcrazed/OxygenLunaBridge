@@ -1,17 +1,6 @@
 import CoreMIDI
 import Dispatch
 
-private enum MIDIStatusByte {
-    static let statusBit: UInt8 = 0x80
-    static let startOfExclusive = UInt8(MIDISystemStatus.statusStartOfExclusive.rawValue)
-    static let endOfExclusive = UInt8(MIDISystemStatus.statusEndOfExclusive.rawValue)
-    private static let channelBitCount = 4
-
-    static func channelOneStatus(_ status: MIDICVStatus) -> UInt8 {
-        UInt8(status.rawValue) << channelBitCount
-    }
-}
-
 private enum MCUFader {
     private static let count: UInt8 = 4
     private static let firstPitchBendStatus = MIDIStatusByte.channelOneStatus(.pitchBend)
@@ -30,10 +19,7 @@ struct PitchBendParser {
     static func channels(in bytes: some Collection<UInt8>) -> [UInt8] {
         // CoreMIDI supplies complete messages without running status. A SysEx
         // packet can instead contain a continuation starting with a data byte.
-        guard let first = bytes.first,
-              first & MIDIStatusByte.statusBit != 0,
-              first != MIDIStatusByte.startOfExclusive,
-              first != MIDIStatusByte.endOfExclusive else { return [] }
+        guard let first = bytes.first, MIDIStatusByte.startsNonSysExPacket(first) else { return [] }
         let statuses = MCUFader.pitchBendStatuses
         return bytes.compactMap { statuses.contains($0) ? $0 - statuses.lowerBound : nil }
     }

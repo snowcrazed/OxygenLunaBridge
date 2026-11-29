@@ -2,6 +2,21 @@ import CoreMIDI
 import Darwin
 import Foundation
 
+enum MIDIStatusByte {
+    static let statusBit: UInt8 = 0x80
+    private static let startOfExclusive = UInt8(MIDISystemStatus.statusStartOfExclusive.rawValue)
+    private static let endOfExclusive = UInt8(MIDISystemStatus.statusEndOfExclusive.rawValue)
+    private static let channelBitCount = 4
+
+    static func startsNonSysExPacket(_ byte: UInt8) -> Bool {
+        byte & statusBit != 0 && byte != startOfExclusive && byte != endOfExclusive
+    }
+
+    static func channelOneStatus(_ status: MIDICVStatus) -> UInt8 {
+        UInt8(status.rawValue) << channelBitCount
+    }
+}
+
 struct EndpointInfo {
     let endpoint: MIDIEndpointRef
     let name: String

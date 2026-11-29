@@ -39,7 +39,7 @@ This topology avoids MIDI feedback loops. At the start of every fader movement, 
 | 3 | `E2` | `90 6A 7F` |
 | 4 | `E3` | `90 6B 7F` |
 
-After 300 milliseconds with no further pitch-bend message from that fader, the bridge sends the matching MCU release (`90 68 00` through `90 6B 00`). A later movement starts a new gesture and receives a fresh touch-on first. This needs no project-open detection or manual arming: whenever LUNA is ready to receive a fader movement, the required touch message is directly in front of it. All original MIDI packets are relayed unchanged.
+After 300 milliseconds with no further pitch-bend message from that fader, the bridge sends the matching MCU release (`90 68 00` through `90 6B 00`). A later movement starts a new gesture and receives a fresh touch-on first. This needs no project-open detection or manual arming: whenever LUNA is ready to receive a fader movement, the required touch message is directly in front of it. The bridge forwards the original hardware messages unchanged. On the return path, it omits per-track record-arm LED messages because the Oxygen can echo them back into LUNA. Track record-arm buttons still work, and LUNA shows the arm state.
 
 The virtual endpoints use stable CoreMIDI IDs so LUNA recognizes them across launches. A process lock and an existing-endpoint check prevent two bridge copies—including an older build—from creating duplicate routes.
 

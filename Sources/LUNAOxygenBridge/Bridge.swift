@@ -81,14 +81,16 @@ private final class BridgeState: @unchecked Sendable {
     }
 
     func receiveFromLUNA(_ packetList: UnsafePointer<MIDIPacketList>) {
-        if verbose {
-            forEachPacket(in: packetList) { bytes, _ in
-                logPacket("LUNA -> hardware", bytes)
+        withFilteredRecordArmFeedback(in: packetList) { outgoing in
+            if verbose {
+                forEachPacket(in: outgoing) { bytes, _ in
+                    logPacket("LUNA -> hardware", bytes)
+                }
             }
-        }
 
-        let status = MIDISend(outputPort, hardwareDestination, packetList)
-        if status != noErr { fputs("MIDISend failed: \(status)\n", stderr) }
+            let status = MIDISend(outputPort, hardwareDestination, outgoing)
+            if status != noErr { fputs("MIDISend failed: \(status)\n", stderr) }
+        }
     }
 
     func stopTouchInjection() {
