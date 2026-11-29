@@ -1,0 +1,3 @@
+Installer starts the MIDI bridge and enables it at login for the signed-in user.
+
+On the Oxygen Pro Mini, select Studio One in DAW mode. Open LUNA as usual and choose Oxygen Pro Mini LUNA In and Oxygen Pro Mini LUNA Out for your Mackie Control surface.

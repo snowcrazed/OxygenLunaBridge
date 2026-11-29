@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<installer-gui-script minSpecVersion="2">
+    <title>LUNA Oxygen Bridge</title>
+    <conclusion file="Next Steps.txt"/>
+    <options customize="never" hostArchitectures="arm64" rootVolumeOnly="true"/>
+    <domains enable_localSystem="true" enable_currentUserHome="false" enable_anywhere="false"/>
+    <volume-check>
+        <allowed-os-versions>
+            <os-version min="13.0"/>
+        </allowed-os-versions>
+    </volume-check>
+    <choices-outline>
+        <line choice="bridge"/>
+    </choices-outline>
+    <choice id="bridge" visible="false">
+        <pkg-ref id="local.luna-oxygen-bridge.pkg"/>
+    </choice>
+    <pkg-ref id="local.luna-oxygen-bridge.pkg">bridge.pkg</pkg-ref>
+</installer-gui-script>

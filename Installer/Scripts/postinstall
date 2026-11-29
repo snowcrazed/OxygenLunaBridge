@@ -1,0 +1,16 @@
+#!/bin/zsh
+set -euo pipefail
+
+if [[ ${3:-} != / ]]; then
+    echo "Install LUNA Oxygen Bridge on the current startup volume." >&2
+    exit 1
+fi
+
+console_uid=$(/usr/bin/stat -f '%u' /dev/console)
+if [[ "$console_uid" == 0 ]] || ! /bin/launchctl print "gui/$console_uid" >/dev/null 2>&1; then
+    echo "Sign in to a macOS desktop session before installing LUNA Oxygen Bridge." >&2
+    exit 1
+fi
+
+/bin/launchctl asuser "$console_uid" /usr/bin/sudo -H -u "#$console_uid" \
+    /usr/bin/env PATH=/usr/bin:/bin:/usr/sbin:/sbin /bin/zsh -s < "${0:A:h}/setup-login"
