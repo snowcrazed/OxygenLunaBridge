@@ -2,6 +2,20 @@
 
 LUNA Oxygen Bridge is a macOS CoreMIDI background service for the M-Audio Oxygen Pro Mini, tested with UAD LUNA 3.1.2. It runs at login as a single background executable and stays available across LUNA sessions. This is an independent project and is unaffiliated with Universal Audio or M-Audio.
 
+**[Download the latest installer](https://github.com/snowcrazed/OxygenLunaBridge/releases/latest/download/LUNA.Oxygen.Bridge.pkg)** for Intel and Apple silicon Macs running macOS 12 Monterey or later.
+
+## Quick Start
+
+1. Open the downloaded `.pkg` while signed in to the Mac account you use for LUNA. Install it on the startup disk. Installer puts the bridge in Applications, starts it, and enables it at login.
+
+   If macOS blocks the unsigned installer, click **Done**, then go to **System Settings → Privacy & Security** and choose **Open Anyway** for the package. On macOS Monterey, look under **System Preferences → Security & Privacy → General**. [Apple’s instructions](https://support.apple.com/en-us/102445)
+2. Connect the Oxygen Pro Mini and select **`Studio1`** in its DAW mode.
+3. In LUNA, open **Settings → Controllers**. In the same MIDI Control Surface row, set **Input Device** to `Oxygen Pro Mini LUNA In`, set **Output Device** to `Oxygen Pro Mini LUNA Out`, and tick **On**.
+
+If LUNA was already open and the bridge ports don’t appear, reopen LUNA and check again.
+
+For instrument tracks, choose `Oxygen Pro Mini USB MIDI` to keep transport messages out of the instrument.
+
 ## MIDI routing
 
 The bridge creates two virtual endpoints:
@@ -37,19 +51,11 @@ Install Apple's developer tools with Swift 6 or later. From the repository root,
 ./scripts/build.sh
 ```
 
-The build produces `LUNA Oxygen Bridge.pkg` directly in `outputs/LUNA Oxygen Bridge`. The package contains a universal executable for Apple silicon and Intel Macs running macOS 12 (Monterey) or later. The app is ad-hoc signed. The Installer package is unsigned and the release is not notarized.
+The build produces `LUNA Oxygen Bridge.pkg` directly in `outputs/LUNA Oxygen Bridge`. The app is ad-hoc signed. The Installer package is unsigned and the release is not notarized.
 
-## Install or update
+The per-user LaunchAgent starts the bridge at login and restarts it after exit, including when the controller is unplugged and reconnected. The bridge logs to `/tmp/LUNA Oxygen Bridge Daemon.log`.
 
-1. While signed in to the Mac account you use for LUNA, open `LUNA Oxygen Bridge.pkg` and install on the startup disk. Installer puts the app in Applications, updates any existing login entry for that account, and starts the bridge.
-2. Connect the Oxygen Pro Mini and select **Studio One** in its DAW mode. Open LUNA if it isn’t already running.
-3. In LUNA’s Controllers settings, assign one Mackie Control surface to `Oxygen Pro Mini LUNA In` and `Oxygen Pro Mini LUNA Out`. Use the existing numbered pair if LUNA adds a suffix such as `(4)`.
-
-If LUNA was already open and the bridge ports don’t appear, reopen LUNA and check again.
-
-Use the virtual pair for control-surface traffic. For instrument tracks, choose `Oxygen Pro Mini USB MIDI` to keep transport messages out of the instrument.
-
-The per-user LaunchAgent starts the bridge at login and restarts it after exit, including when the controller is unplugged and reconnected. Open LUNA yourself when you need it. The bridge logs to `/tmp/LUNA Oxygen Bridge Daemon.log`.
+## Uninstall
 
 To disable automatic startup and stop the bridge, Control-click **LUNA Oxygen Bridge** in Applications and choose **Show Package Contents**. In `Contents/Resources`, run `Remove Start at Login.command`. To remove the app as well, move it from Applications to the Trash.
 
