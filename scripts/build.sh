@@ -20,12 +20,12 @@ swift build -c release --disable-sandbox --scratch-path "$build_dir" -debug-info
 
 mkdir -p "$output_dir"
 mkdir -p "$app_path/Contents/MacOS" "$app_path/Contents/Resources"
-cp "$project_dir/Launcher/Info.plist" "$app_path/Contents/Info.plist"
+cp "$project_dir/App/Info.plist" "$app_path/Contents/Info.plist"
 cp "$build_dir/release/luna-oxygen-bridge" "$app_path/Contents/MacOS/luna-oxygen-bridge"
 /usr/bin/strip -x "$app_path/Contents/MacOS/luna-oxygen-bridge"
-/usr/bin/sips -z 256 256 "$project_dir/Launcher/LUNABridgeIcon.png" --out "$staging_dir/icon.png" >/dev/null
+/usr/bin/sips -z 256 256 "$project_dir/App/LUNABridgeIcon.png" --out "$staging_dir/icon.png" >/dev/null
 /usr/bin/sips -s format icns "$staging_dir/icon.png" --out "$app_path/Contents/Resources/LUNABridgeIcon.icns" >/dev/null
-cp "$project_dir/Daemon/Uninstall Daemon.command" "$app_path/Contents/Resources/Remove Start at Login.command"
+cp "$project_dir/App/Remove Start at Login.command" "$app_path/Contents/Resources/Remove Start at Login.command"
 chmod +x "$app_path/Contents/Resources/"*.command
 xattr -cr "$app_path"
 codesign --force --deep --sign - "$app_path"

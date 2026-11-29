@@ -1,6 +1,6 @@
 # LUNA Oxygen Pro Mini Bridge
 
-LUNA Oxygen Bridge is a macOS CoreMIDI background service for the M-Audio Oxygen Pro Mini, tested with UAD LUNA 3.1.2. It runs at login and stays available across LUNA sessions. This is an independent project and is unaffiliated with Universal Audio or M-Audio.
+LUNA Oxygen Bridge is a macOS CoreMIDI background service for the M-Audio Oxygen Pro Mini, tested with UAD LUNA 3.1.2. It runs at login as a single background executable and stays available across LUNA sessions. This is an independent project and is unaffiliated with Universal Audio or M-Audio.
 
 ## MIDI routing
 

@@ -44,7 +44,6 @@ plutil -lint "$pending_plist"
 if launchctl print "$domain/$label" >/dev/null 2>&1; then
     launchctl bootout "$domain/$label"
 fi
-pkill -u "$UID" -x luna-oxygen-launcher >/dev/null 2>&1 || true
 pkill -u "$UID" -x luna-oxygen-bridge >/dev/null 2>&1 || true
 mv -f "$pending_plist" "$plist_path"
 launchctl enable "$domain/$label"
