@@ -37,7 +37,7 @@ Install Apple's developer tools with Swift 6 or later. From the repository root,
 ./scripts/build.sh
 ```
 
-The build produces `LUNA Oxygen Bridge.pkg` directly in `outputs/LUNA Oxygen Bridge`. This release targets Apple silicon and macOS 13 or later. The app is ad-hoc signed. The Installer package is unsigned and the release is not notarized.
+The build produces `LUNA Oxygen Bridge.pkg` directly in `outputs/LUNA Oxygen Bridge`. The package contains a universal executable for Apple silicon and Intel Macs running macOS 12 (Monterey) or later. The app is ad-hoc signed. The Installer package is unsigned and the release is not notarized.
 
 ## Install or update
 

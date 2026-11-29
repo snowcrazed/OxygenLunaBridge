@@ -2,11 +2,11 @@
 <installer-gui-script minSpecVersion="2">
     <title>LUNA Oxygen Bridge</title>
     <conclusion file="Next Steps.txt"/>
-    <options customize="never" hostArchitectures="arm64" rootVolumeOnly="true"/>
+    <options customize="never" hostArchitectures="arm64,x86_64" rootVolumeOnly="true"/>
     <domains enable_localSystem="true" enable_currentUserHome="false" enable_anywhere="false"/>
     <volume-check>
         <allowed-os-versions>
-            <os-version min="13.0"/>
+            <os-version min="12.0"/>
         </allowed-os-versions>
     </volume-check>
     <choices-outline>
