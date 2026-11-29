@@ -25,6 +25,6 @@ jobs:
       - name: Upload installer
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: LUNA Oxygen Bridge macOS
+          archive: false
           path: outputs/LUNA Oxygen Bridge/LUNA Oxygen Bridge.pkg
           if-no-files-found: error
