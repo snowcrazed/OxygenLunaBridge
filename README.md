@@ -9,7 +9,7 @@ The bridge creates two virtual endpoints:
 - `Oxygen Pro Mini LUNA In`: select this as LUNA's Mackie Control input.
 - `Oxygen Pro Mini LUNA Out`: select this as LUNA's Mackie Control output.
 
-The bridge assigns fixed CoreMIDI identities and endpoint names to both endpoints. LUNA may retain a historical suffix such as `(4)` in its device database, but that numbered entry now has a stable identity and is reused on later launches rather than becoming `(5)`, `(6)`, and so on.
+The bridge assigns fixed CoreMIDI identities and endpoint names to both endpoints.
 
 Messages travel through two separate one-way paths:
 
