@@ -41,10 +41,11 @@ The build produces `LUNA Oxygen Bridge.pkg` directly in `outputs/LUNA Oxygen Bri
 
 ## Install or update
 
-1. Quit LUNA and MidiPipe.
-2. While signed in to the Mac account you use for LUNA, open `LUNA Oxygen Bridge.pkg` and install on the startup disk. Installer puts the app in Applications, updates any existing login entry for that account, and starts the bridge.
-3. Connect the Oxygen Pro Mini and select **Studio One** in its DAW mode. Open LUNA as usual.
-4. In LUNA’s Controllers settings, assign one Mackie Control surface to `Oxygen Pro Mini LUNA In` and `Oxygen Pro Mini LUNA Out`. Use the existing numbered pair if LUNA adds a suffix such as `(4)`.
+1. While signed in to the Mac account you use for LUNA, open `LUNA Oxygen Bridge.pkg` and install on the startup disk. Installer puts the app in Applications, updates any existing login entry for that account, and starts the bridge.
+2. Connect the Oxygen Pro Mini and select **Studio One** in its DAW mode. Open LUNA if it isn’t already running.
+3. In LUNA’s Controllers settings, assign one Mackie Control surface to `Oxygen Pro Mini LUNA In` and `Oxygen Pro Mini LUNA Out`. Use the existing numbered pair if LUNA adds a suffix such as `(4)`.
+
+If LUNA was already open and the bridge ports don’t appear, reopen LUNA and check again.
 
 Use the virtual pair for control-surface traffic. For instrument tracks, choose `Oxygen Pro Mini USB MIDI` to keep transport messages out of the instrument.
 
